@@ -1,0 +1,112 @@
+version: "v0.4"
+result_origin: source-based
+
+project:
+  name: "A uniform power gap for powerful numbers (Erdős problem 364, strong variant)"
+  description: >-
+    Call a natural number powerful if each prime divisor divides it to at
+    least the second power. Let nₖ = Nat.nth Nat.Powerful k, with n₀ = 0
+    and n₁ = 1. We prove that there exists a single real c > 0 such that
+    nₖ₊₂ − nₖ > nₖ^c for every natural k. We also give an explicit bound
+    for arbitrary powerful triples n < n + u < n + v with n positive.
+    Let G = granvilleCutoff 4 4 and B = 8((3/2) log 2 + 4G(1 + 2 log 2)).
+    If 0 < c ≤ 1/(64G) and v ≤ n^c, then n < exp B.
+    The additive Granville bound is uniform in u,v and linear in the
+    logarithmic coefficient height. This controls the moving cubic
+    X(X + u)(X + v). The separate conjecture excluding every consecutive
+    triple remains open in the finite range left by the gap estimate.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Effective Granville, Ridout, and Roth inequalities via whole-value scalar Bézout clearing"
+    authors: ["Sigurd Høystad"]
+    type: formalization
+    relationship: adapts
+    id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    location: "Solution.lean, EffectiveGranville.effective_granville_additive"
+    note: >-
+      Specialize the uniform additive estimate to a cubic with a simple
+      point at infinity and bound its coefficient cost in terms of the
+      outer gap. The challenge restates the explicit multiplier.
+  - title: "Formal Conjectures, Erdős problem 364"
+    authors: ["The Formal Conjectures Authors"]
+    type: formalization
+    relationship: formalizes
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/eef6dee9d889a551dba1d506a43599ff56dd5291/FormalConjectures/ErdosProblems/364.lean"
+    location: "Erdos364.erdos_364.variants.strong"
+    license: "Apache-2.0"
+    note: "This gives the target statement. The source supplies no proof of this variant."
+  - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
+    authors: ["Paul Erdős"]
+    type: paper
+    relationship: background
+    id: "https://www.renyi.hu/~p_erdos/1976-39.pdf#page=7"
+    location: "Fifth Manitoba Conference on Numerical Mathematics (1975), proceedings published in 1976, pp. 25–44, especially p. 31"
+  - title: "Erdős Problems, problem 364"
+    type: web
+    relationship: background
+    id: "https://www.erdosproblems.com/364"
+    note: "The two-step power gap appears alongside the no-consecutive-triple question."
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: background
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    note: "The integer probe obstruction enters through the imported Granville proof."
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: background
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    note: "The Granville dependency uses Witt-ring substitution and counting methods."
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: "GranvilleRidout supplies the proved whole-value additive inequality and the cutoff."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory"
+    relationship: builds-on
+    note: "The OAI Lean modules enter transitively through GranvilleRidout."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eef6dee9d889a551dba1d506a43599ff56dd5291/FormalConjecturesForMathlib/Data/Nat/Full.lean"
+    relationship: adapts
+    note: "The Mathlib-only challenge and solution reproduce Nat.Full and Nat.Powerful."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11D75"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad's direction, Gemini Neon and GPT-6.3 Astra contributed
+    to the reduction, Lean implementation, documentation and verification.
+
+status:
+  scope: >-
+    Erdos364Solution.lean proves the named strong variant and the quantitative
+    cutoff. The two deliberate challenge placeholders are excluded from the
+    solution count. No claim is made for the separate statement erdos_364.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos364.powerful_triple_cutoff"
+      file: "Erdos364Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "Erdos364.erdos_364.variants.strong"
+      file: "Erdos364Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local agent review of the exact statement, initial indices, cutoff,
+    dependencies and proof checks. No priority or peer review is claimed.

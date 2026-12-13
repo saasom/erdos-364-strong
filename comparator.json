@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Erdos364Challenge",
+  "solution_module": "Erdos364Solution",
+  "theorem_names": [
+    "Erdos364.powerful_triple_cutoff",
+    "Erdos364.erdos_364.variants.strong"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
